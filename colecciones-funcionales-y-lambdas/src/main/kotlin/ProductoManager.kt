@@ -26,19 +26,17 @@ class ProductoManager {
         productos: List<Producto>,
         descuentoPorcentaje: Double,
     ): List<Double> {
-        return productos.map{producto ->
-            producto.precio * (1 - descuentoPorcentaje / 100)
-        }
+        return productos.map{producto -> producto.precio - (producto.precio * descuentoPorcentaje / 100) }
     }
 
     fun generarEtiquetas(productos: List<Producto>): List<String> {
-        TODO("Implementar: Debe generar etiquetas en formato 'nombre - \$precio (estado)'")
+        return productos.map {"${it.nombre} - $${it.precio} (${if (it.enStock) "Disponible" else "Agotado"})"}
     }
 
     // Parte B: Operaciones con Filter
 
     fun obtenerProductosEnStock(productos: List<Producto>): List<Producto> {
-        TODO("Implementar: Debe retornar solo los productos que están en stock")
+        return productos.filter {it.enStock == true}
     }
 
     fun filtrarPorPrecio(
@@ -46,20 +44,22 @@ class ProductoManager {
         precioMin: Double,
         precioMax: Double,
     ): List<Producto> {
-        TODO("Implementar: Debe retornar productos cuyo precio esté entre precioMin y precioMax")
+        return productos.filter { it.precio >= precioMin && it.precio <= precioMax}
     }
 
     fun filtrarPorCategoria(
         productos: List<Producto>,
         categoria: String,
     ): List<Producto> {
-        TODO("Implementar: Debe retornar solo los productos de la categoría especificada")
+        return productos.filter { it.categoria == categoria }
     }
 
     // Parte C: Combinación de Map y Filter
 
     fun obtenerNombresProductosDisponibles(productos: List<Producto>): List<String> {
-        TODO("Implementar: Debe filtrar productos en stock y retornar sus nombres")
+        return productos
+            .filter { it.enStock }
+            .map { it.nombre }
     }
 
     fun aplicarDescuentoCategoria(
@@ -67,13 +67,17 @@ class ProductoManager {
         categoria: String,
         descuentoPorcentaje: Double,
     ): List<Double> {
-        TODO("Implementar: Debe aplicar descuento solo a productos de la categoría especificada")
+        return productos
+            .filter { it.categoria == categoria }
+            .map { producto -> producto.precio * (producto.precio * (descuentoPorcentaje/100)) }
     }
 
     fun generarReporteProductosCaros(
         productos: List<Producto>,
         precioMinimo: Double,
     ): List<String> {
-        TODO("Implementar: Debe generar reporte de productos caros disponibles en formato especial")
+        return productos
+            .filter { it.enStock && it.precio >= precioMinimo }
+            .map { "PRODUCTO PREMIUM: ${it.nombre} ${it.precio}" }
     }
 }

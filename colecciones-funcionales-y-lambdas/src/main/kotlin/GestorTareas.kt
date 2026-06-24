@@ -19,41 +19,35 @@ data class Tarea(
 data class EstadoProyecto(
     val hayTareasCriticasPendientes: Boolean,
     val totalHorasPendientes: Int,
-    val todosLosBugsResueltos: Boolean
+    val todosLosBugsResueltos: Boolean,
 )
 
 class GestorTareas {
     // Parte A: Operaciones con Find
 
-    fun encontrarPrimeraTareaUrgente(tareas: List<Tarea>): Tarea? {
-        TODO("Implementar: Debe encontrar la primera tarea con prioridad 3")
-    }
+    fun encontrarPrimeraTareaUrgente(tareas: List<Tarea>): Tarea? = tareas.find { tarea -> tarea.prioridad == 3 }
 
     fun buscarPorId(
         tareas: List<Tarea>,
         id: Int,
-    ): Tarea? {
-        TODO("Implementar: Debe encontrar la tarea con el ID especificado")
-    }
+    ): Tarea? = tareas.find { tarea -> tarea.id == id }
 
     fun encontrarTareaPendienteConEtiqueta(
         tareas: List<Tarea>,
         etiqueta: String,
-    ): Tarea? {
-        TODO("Implementar: Debe encontrar la primera tarea no completada con la etiqueta especificada")
-    }
+    ): Tarea? = tareas.find { tarea -> !tarea.completada && tarea.etiquetas.contains(etiqueta) }
 
     // Parte B: Operaciones con Any
 
-    fun hayTareasUrgentesPendientes(tareas: List<Tarea>): Boolean {
-        TODO("Implementar: Debe verificar si hay alguna tarea urgente (prioridad 3) sin completar")
-    }
+    fun hayTareasUrgentesPendientes(tareas: List<Tarea>): Boolean = tareas.any { tarea -> tarea.prioridad == 3 && !tarea.completada }
 
     fun hayTareasQueSuperanHoras(
         tareas: List<Tarea>,
         horasLimite: Int,
     ): Boolean {
-        TODO("Implementar: Debe verificar si alguna tarea supera el límite de horas especificado")
+        return tarea.any{ tarea -> }
+        TODO("Implementar: Debe verificar si alguna tarea supera el límite
+        de horas especificado")
     }
 
     fun existeTareaConEtiqueta(
@@ -104,4 +98,3 @@ class GestorTareas {
         )
     }
 }
-
